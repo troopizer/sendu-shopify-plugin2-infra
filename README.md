@@ -96,7 +96,7 @@ make ecr-verify BACKEND_VERSION=<backend-tag> FRONTEND_VERSION=<frontend-tag>
 
 ## Normal Deploy
 
-This repo does not build or push Docker images. Backend and frontend images must already exist in the shared ECR repositories before deployment.
+This repo deploys CloudFormation. Build and release images from the backend and frontend project Makefiles before deployment. Images must exist in the shared ECR repositories before deployment.
 
 Deploy with the Makefile:
 

@@ -582,6 +582,8 @@ Resources:
               Value: !Ref DatabaseName
             - Name: DATABASE_PORT
               Value: !GetAtt DatabaseCluster.Endpoint.Port
+            - Name: SUPPORT_API_TOKEN
+              Value: !Sub "{{resolve:secretsmanager:${AppSecretsSecretId}:SecretString:SUPPORT_API_TOKEN}}"
           Secrets:
             - Name: DATABASE_USERNAME
               ValueFrom: !Sub "${DatabaseCredentialsSecret}:username::"
